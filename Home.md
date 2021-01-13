@@ -1,1 +1,1 @@
-Wiki covering modding for SKSE using the commonlibsse framework.
+Wiki covering DLL modding for SkyrimSE using the [CommonLibSSE](https://github.com/Ryan-rsm-McKenzie) framework.
