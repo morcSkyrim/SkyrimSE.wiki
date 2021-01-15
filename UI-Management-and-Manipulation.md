@@ -14,7 +14,7 @@ I only know how to use some of the basic functionality of the UI class, fortunat
 
 
 ##### Example
-Say we want to close the inventory on some button press, we need to know what menus are open at a given time. To do this we iterate through the menuMap,  calling `OnStack()` which indicates whether it is in use, provided it is in use we then print its associated key.
+Say we want to close the inventory on some button press, we need to know what menus are open at a given time. To do this we iterate through the menuMap  calling `OnStack()`, telling us whether the menu is in use or not. In the event that it is on the stack, we print the associated key of the menu.
 
       void MenusOnStack() {
           auto ui = RE::UI::GetSingleton();
@@ -30,7 +30,9 @@ Say we want to close the inventory on some button press, we need to know what me
       		++iterator;
       	}
       }
-Calling this function while the inventory open under standard operation indicates in my version of skyrim that the menus cursorMenu, tweenMenu, hudMenu, and inventoryMenu are all open. Given that I would like to close the inventory, I then need to know which of these is used under normal circumstances. We then just call this function when the inventory is closed, where we find that hudMenu is the only menu open. So to close the inventory we just need to close the cursor, tween, and inventory menus using the UIMessageQueue class. If you are using mods which modify user interfaces, the inventories on the stack may be completely different at any given time, so this may need to be performed on a case by case basis.
+Calling this function while the inventory is open yields, cursorMenu, tweenMenu, hudMenu, and inventoryMenu. Given that I would like to close the inventory, I then need to know which of these is used under normal circumstances. We then just call this function when the inventory is closed, where we find that hudMenu is the only menu open. 
+
+So to close the inventory we just need to close the cursor, tween, and inventory menus using the UIMessageQueue class. If you are using mods which modify user interfaces, the inventories on the stack may be completely different at any given time, so this may need to be performed on a case by case basis.
 
 # UIMessageQueue
 Basically provides a game native method of manipulating menus.
