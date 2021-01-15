@@ -14,7 +14,7 @@ I only know how to use some of the basic functionality of the UI class, fortunat
 
 
 ##### Example
-Say we want to close the inventory on some button press, we need to know what menus are open at a given time. To do this we iterate through the menuMap, assessing whether each entry isOnStack(), indicating whether it is in use, then printing its associated key.
+Say we want to close the inventory on some button press, we need to know what menus are open at a given time. To do this we iterate through the menuMap,  calling `OnStack()` which indicates whether it is in use, provided it is in use we then print its associated key.
 
       void MenusOnStack() {
           auto ui = RE::UI::GetSingleton();
